@@ -1,0 +1,60 @@
+from memory.memory import remember, show_memory
+from planner.planner import add_task, show_tasks
+from integrations.mac import open_app
+
+def route(command):
+
+    if command.startswith("remember"):
+
+        text = command.replace("remember", "").strip()
+
+        if "=" in text:
+
+            key, value = text.split("=", 1)
+
+            remember(key.strip(), value.strip())
+
+        else:
+
+            print("Use: remember favorite color = blue")
+
+    elif command == "memory":
+
+        show_memory()
+
+    elif command == "tasks":
+        show_tasks()
+
+    elif command.startswith("task"):
+
+        task = command.replace("task", "").strip()
+
+        add_task(task)
+
+    elif command.startswith("open"):
+
+        app = command.replace("open", "").strip()
+
+        open_app(app)
+
+    elif command == "help":
+
+        print("""
+Commands
+
+remember favorite color = blue
+
+memory
+
+task Finish chemistry
+
+tasks
+
+open Safari
+
+quit
+""")
+
+    else:
+
+        print("Unknown command.")
