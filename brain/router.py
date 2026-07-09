@@ -68,4 +68,6 @@ quit
 
     else:
 
-        print("Unknown command.")
+  
+        answer = ask_ai(command)
+        print(answer) 
