@@ -1,3 +1,4 @@
+from ai.ollama import ask_ai 
 from memory.memory import remember, show_memory
 from planner.planner import add_task, show_tasks
 from integrations.mac import open_app
@@ -54,6 +55,16 @@ open Safari
 
 quit
 """)
+
+    elif command.startswith("ask"):
+
+        question = command.replace("ask", "").strip()
+
+        print("\nThinking...\n")
+
+        answer = ask_ai(question)
+
+        print(answer)
 
     else:
 
