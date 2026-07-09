@@ -2,6 +2,7 @@ from ai.ollama import ask_ai
 from memory.memory import remember, show_memory
 from planner.planner import add_task, show_tasks
 from integrations.mac import open_app
+from integrations.github import github_status, github_push 
 
 def route(command):
 
@@ -56,18 +57,24 @@ open Safari
 quit
 """)
 
-    elif command.startswith("ask"):
+    elif command == "github":
 
-        question = command.replace("ask", "").strip()
+        changes = github_status()
 
-        print("\nThinking...\n")
+        if not changes:
+            print("No changes to commit.")
+        else:
+            print("\nChanged files:\n")
+            print(changes)
 
-        answer = ask_ai(question)
+            message = input("\nCommit message: ")
 
-        print(answer)
+            github_push(message)
 
     else:
 
-  
+        print("\nARC is thinking...\n")
+
         answer = ask_ai(command)
-        print(answer) 
+
+        print(answer)
