@@ -1,8 +1,10 @@
+from voice.speak import speak
 from ai.ollama import ask_ai 
 from memory.memory import remember, show_memory
 from planner.planner import add_task, show_tasks
 from integrations.mac import open_app
 from integrations.github import github_status, github_push 
+import config.settings as settings
 
 def route(command):
 
@@ -70,6 +72,17 @@ quit
             message = input("\nCommit message: ")
 
             github_push(message)
+    elif command == "voice on":
+
+        settings.VOICE_ENABLED = True
+
+        print("🔊 Voice enabled.")
+
+    elif command == "voice off":
+
+        settings.VOICE_ENABLED = False
+
+        print("🔇 Voice disabled.")
 
     else:
 
@@ -77,4 +90,4 @@ quit
 
         answer = ask_ai(command)
 
-        print(answer)
+        speak(answer)

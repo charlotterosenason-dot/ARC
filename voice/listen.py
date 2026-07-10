@@ -3,7 +3,9 @@ import queue
 from pathlib import Path
 
 import sounddevice as sd
-from vosk import Model, KaldiRecognizer
+from vosk import Model, KaldiRecognizer, SetLogLevel
+
+SetLogLevel(-1)  # Suppress Vosk logs
 
 MODEL_PATH = Path(__file__).parent / "models" / "vosk-model-small-en-us-0.15"
 

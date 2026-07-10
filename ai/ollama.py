@@ -1,7 +1,9 @@
 import subprocess
 from pathlib import Path
 
-# Load ARC's personality once when the program starts
+from ai.history import add, get
+
+# Load ARC's personality
 PERSONALITY_FILE = Path(__file__).parent / "personality.txt"
 
 with open(PERSONALITY_FILE, "r") as file:
@@ -10,11 +12,16 @@ with open(PERSONALITY_FILE, "r") as file:
 
 def ask_ai(prompt):
 
+    # Save the user's message
+    add("User", prompt)
+
+    # Build the full prompt
     full_prompt = f"""
 {PERSONALITY}
 
-User:
-{prompt}
+Conversation so far:
+
+{get()}
 
 ARC:
 """
@@ -25,4 +32,9 @@ ARC:
         text=True
     )
 
-    return result.stdout.strip()
+    answer = result.stdout.strip()
+
+    # Save ARC's response
+    add("ARC", answer)
+
+    return answer 
