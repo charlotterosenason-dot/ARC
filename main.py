@@ -9,6 +9,8 @@ import voice.hotkeys
 
 import threading
 import time
+import config.settings as settings
+
 
 
 # ----------------------------
@@ -19,7 +21,7 @@ def voice_loop():
 
     while True:
 
-        if pushtotalk.listening:
+        if not settings.SLEEPING and pushtotalk.listening:
 
             command = listen()
 
@@ -58,6 +60,12 @@ while True:
 
         command = input("ARC > ").strip()
 
+        if settings.SLEEPING and command.lower() not in ["wake", "quit"]:
+
+            print("😴 ARC is sleeping. Type 'wake'.")
+
+            continue
+
         if not command:
             continue
 
@@ -66,11 +74,8 @@ while True:
             break
 
         if command.lower() == "voice":
-
             command = listen()
-
             if command:
-
                 print(f"\nYou said: {command}\n")
 
         route(command)

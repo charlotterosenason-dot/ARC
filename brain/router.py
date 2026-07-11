@@ -83,11 +83,19 @@ quit
         settings.VOICE_ENABLED = False
 
         print("🔇 Voice disabled.")
+    elif command == "sleep":
+        settings.SLEEPING = True
+        print("😴 ARC is now sleeping.")
+
+    elif command == "wake":
+        settings.SLEEPING = False
+        print("✅ ARC is awake.")
 
     else:
+        if settings.SLEEPING:
+            print("😴 ARC is sleeping. Type 'wake' first.")
+            return
 
         print("\nARC is thinking...\n")
-
         answer = ask_ai(command)
-
         speak(answer)

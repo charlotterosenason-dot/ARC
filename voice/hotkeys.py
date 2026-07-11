@@ -4,26 +4,37 @@ from voice.speak import speak
 
 
 def on_press(key):
+    # We don't need anything on key press for now.
+    pass
 
-    try:
-        # Temporary: press J to toggle speech
-        if key.char.lower() == "j":
 
-            settings.VOICE_ENABLED = not settings.VOICE_ENABLED
+def on_release(key):
 
-            if settings.VOICE_ENABLED:
-                print("\n🔊 Speech Enabled\n")
-                speak("Speech Enabled")
-            
-            else:
-                print("\n🔇 Speech Disabled\n")
+    # Right Option = Toggle Speech
+    if key == keyboard.Key.alt_r:
 
-    except AttributeError:
-        pass
+        settings.VOICE_ENABLED = not settings.VOICE_ENABLED
+
+        if settings.VOICE_ENABLED:
+            print("\n🔊 Speech Enabled\n")
+            speak("Speech enabled")
+        else:
+            print("\n🔇 Speech Disabled\n")
+
+    # Right Command = Toggle Sleep
+    elif key == keyboard.Key.cmd_r:
+
+        settings.SLEEPING = not settings.SLEEPING
+
+        if settings.SLEEPING:
+            print("\n😴 ARC Sleeping\n")
+        else:
+            print("\n🟢 ARC Awake\n")
 
 
 listener = keyboard.Listener(
-    on_press=on_press
+    on_press=on_press,
+    on_release=on_release
 )
 
 listener.start()

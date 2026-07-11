@@ -1,1 +1,2 @@
 VOICE_ENABLED = False
+SLEEPING = False
