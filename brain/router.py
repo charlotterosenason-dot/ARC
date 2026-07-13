@@ -5,6 +5,15 @@ from planner.planner import add_task, show_tasks
 from integrations.mac import open_app
 from integrations.github import github_status, github_push 
 import config.settings as settings
+from memory.manager import process
+from memory.memory import (
+    remember,
+    show_memory,
+    forget,
+    search_memory,
+    show_category
+)
+
 
 def route(command):
 
@@ -22,7 +31,33 @@ def route(command):
 
             print("Use: remember favorite color = blue")
 
+    # ----------------------------
+    # Memory Commands
+    # ----------------------------
+
     elif command == "memory":
+
+        show_memory()
+
+    elif command.startswith("memory "):
+
+        category = command.replace("memory", "").strip().lower()
+
+        show_category(category)
+
+    elif command.startswith("forget"):
+
+        key = command.replace("forget", "").strip()
+
+        forget(key)
+
+    elif command.startswith("search memory"):
+
+        search = command.replace("search memory", "").strip()
+
+        search_memory(search)
+
+    elif command == "what do you know about me":
 
         show_memory()
 
@@ -91,11 +126,16 @@ quit
         settings.SLEEPING = False
         print("✅ ARC is awake.")
 
+    elif command.startswith("forget"):
+        key = command.replace("forget", "").strip()
+        forget(key)
+
     else:
         if settings.SLEEPING:
             print("😴 ARC is sleeping. Type 'wake' first.")
             return
 
         print("\nARC is thinking...\n")
+        process(command)
         answer = ask_ai(command)
         speak(answer)

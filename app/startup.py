@@ -1,35 +1,39 @@
 from datetime import datetime
+import config.settings as settings
 
 
 def startup():
 
-    current_time = datetime.now().strftime("%I:%M:%S %p")
+    now = datetime.now()
 
-    print("=" * 50)
-    print("                    ARC")
-    print("          Adaptive Reasoning Core")
-    print("                   v0.3.0")
-    print("=" * 50)
+    print("\n" + "═" * 48)
+    print("                 ARC v0.3.1")
+    print("           Adaptive Reasoning Core")
+    print("═" * 48)
 
-    print(f"\nStarted      : {current_time}")
-    print("Owner        : Charlotte")
-    print("Platform     : macOS")
-    print("AI Model     : Llama 3.2")
+    print(f"Started : {now.strftime('%I:%M %p')}")
+    print()
 
-    print("\nStatus")
-    print("-" * 50)
+    # Status
+    if settings.SLEEPING:
+        print("Status  : 😴 Sleeping")
+    else:
+        print("Status  : 🟢 Awake")
 
-    print("● Ready")
-    print("Speech       : OFF 🔇")
-    print("Memory       : Online")
-    print("Planner      : Online")
+    if settings.VOICE_ENABLED:
+        print("Speech  : 🔊 Enabled")
+    else:
+        print("Speech  : 🔇 Disabled")
 
-    print("\nControls")
-    print("-" * 50)
+    print()
 
-    print("⌥ Hold       Talk to ARC")
-    print("⌘J           Toggle Speech")
-    print("Ctrl + C     Exit ARC")
+    # Controls
+    print("Controls")
+    print("────────")
+    print("⌥ Left (Hold)   Talk")
+    print("⌥ Right         Toggle Speech")
+    print("⌘ Right         Sleep / Wake")
+    print("Type 'quit'     Exit ARC")
 
-    print("\n" + "=" * 50)
-    print("Ready.\n")
+    print("═" * 48)
+    print()

@@ -1,6 +1,6 @@
 import subprocess
 from pathlib import Path
-
+from memory.memory import memory
 from ai.history import add, get
 
 # Load ARC's personality
@@ -16,8 +16,18 @@ def ask_ai(prompt):
     add("User", prompt)
 
     # Build the full prompt
+    
+    memory_text = ""
+
+    if memory:
+        memory_text = "Known information about the user:\n"
+        for key, info in memory.items():
+            memory_text += f"- {key}: {info['value']}\n"
     full_prompt = f"""
 {PERSONALITY}
+
+{memory_text}
+
 
 Conversation so far:
 
