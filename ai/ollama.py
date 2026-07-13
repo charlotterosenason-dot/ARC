@@ -1,7 +1,8 @@
 import subprocess
 from pathlib import Path
-from memory.memory import memory
+
 from ai.history import add, get
+from memory.memory import memory_for_ai
 
 # Load ARC's personality
 PERSONALITY_FILE = Path(__file__).parent / "personality.txt"
@@ -15,19 +16,14 @@ def ask_ai(prompt):
     # Save the user's message
     add("User", prompt)
 
-    # Build the full prompt
-    
-    memory_text = ""
+    # Build memory section
+    memory_text = memory_for_ai()
 
-    if memory:
-        memory_text = "Known information about the user:\n"
-        for key, info in memory.items():
-            memory_text += f"- {key}: {info['value']}\n"
+    # Build the full prompt
     full_prompt = f"""
 {PERSONALITY}
 
 {memory_text}
-
 
 Conversation so far:
 
@@ -47,4 +43,4 @@ ARC:
     # Save ARC's response
     add("ARC", answer)
 
-    return answer 
+    return answer

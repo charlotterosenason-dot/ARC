@@ -6,5 +6,15 @@
     "favorite color": {
         "value": "purple",
         "last_updated": "2026-07-11T23:46:46.613361"
+    },
+    "favorite drink": {
+        "value": "lemonade",
+        "last_updated": "2026-07-12T20:51:47.196396",
+        "category": "favorites"
+    },
+    "favorite movie": {
+        "value": "Scream",
+        "last_updated": "2026-07-12T20:57:46.858186",
+        "category": "favorites"
     }
 }
